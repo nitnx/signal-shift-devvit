@@ -1,0 +1,33 @@
+{
+  "name": "signal-shift-devvit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SignalShift - a daily 5x5 neon circuit routing puzzle for Reddit (Devvit Web).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.client.config.ts",
+    "build:client": "vite build --config vite.client.config.ts",
+    "build:server": "vite build --config vite.server.config.ts",
+    "build": "npm run typecheck && npm run build:client && npm run build:server",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "devvit:playtest": "devvit playtest",
+    "devvit:upload": "devvit upload"
+  },
+  "dependencies": {
+    "@devvit/web": "0.15.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "devvit": "0.15.6",
+    "typescript": "5.9.3",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}
