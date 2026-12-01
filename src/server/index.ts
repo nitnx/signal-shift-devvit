@@ -8,8 +8,12 @@ const movesKey = (date: string) => `signalshift:moves:${date}`;
 const streakKey = (user: string) => `signalshift:streak:${user}`;
 
 function send(res: ServerResponse, status: number, body: unknown): void {
-  res.writeHead(status, { 'Content-Type': 'application/json' });
-  res.end(JSON.stringify(body));
+  const payload = JSON.stringify(body);
+  res.writeHead(status, {
+    'Content-Type': 'application/json',
+    'Content-Length': String(Buffer.byteLength(payload)),
+  });
+  res.end(payload);
 }
 
 async function readJson<T>(req: IncomingMessage): Promise<T> {
