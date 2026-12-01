@@ -1,10 +1,12 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "signal-shift",
+  "name": "signal-shift-daily",
   "post": {
     "dir": "dist/client",
     "entrypoints": {
-      "default": { "entry": "index.html" }
+      "default": {
+        "entry": "index.html"
+      }
     }
   },
   "server": {
